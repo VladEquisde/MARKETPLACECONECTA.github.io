@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma E-Commerce Adaptativa (UX 60-30-10)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- BARRA SUPERIOR (30% AZUL) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">UX</span>
+        <div>
+          <h1>TechStore Adaptativa</h1>
+          <p class="subtitle">Experiencia centrada en el usuario</p>
+        </div>
+      </div>
+      <nav id="globalNav" class="topbar-actions hidden">
+        <span id="currentSegmentLabel" class="segment-pill"></span>
+        <button type="button" class="btn btn-outline-light" onclick="goToSelector()">
+          Cambiar segmento
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PANTALLA INICIAL: SELECTOR DE SEGMENTOS (60% BLANCO / 30% AZUL / 10% NEGRO) -->
+  <main id="selectorView" class="container view-section">
+    <section class="hero-selector">
+      <h2>Selecciona tu perfil de experiencia</h2>
+      <p>
+        La plataforma adapta su arquitectura de información, controles de confianza y asistencia
+        inteligente según tu forma de comprar o gestionar operaciones.
+      </p>
+
+      <div class="segment-grid">
+        <!-- Tarjeta Segmento 1 -->
+        <article class="segment-card">
+          <div class="card-tag">Segmento 1</div>
+          <h3>Compradores apurados</h3>
+          <p>
+            Búsqueda rápida con filtros de urgencia, costo total transparente, comprobante
+            inmediato y flujo de devolución en pocos clics.
+          </p>
+          <ul class="feature-preview">
+            <li>Filtros de envío inmediato y costo final</li>
+            <li>Rastreo visual y confirmación explícita</li>
+            <li>Devolución guiada paso a paso</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block" onclick="selectSegment(1)">
+            Entrar como Comprador Apurado
+          </button>
+        </article>
+
+        <!-- Tarjeta Segmento 2 -->
+        <article class="segment-card">
+          <div class="card-tag">Segmento 2</div>
+          <h3>Consumidores analíticos</h3>
+          <p>
+            Fichas técnicas centralizadas, verificación de vendedor, comparador detallado y modo
+            ligero de lectura estructurada.
+          </p>
+          <ul class="feature-preview">
+            <li>Ficha técnica, garantía y confiabilidad</li>
+            <li>Comparador de productos y envío</li>
+            <li>Modo ligero en bloques breves</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block" onclick="selectSegment(2)">
+            Entrar como Consumidor Analítico
+          </button>
+        </article>
+
+        <!-- Tarjeta Segmento 3 -->
+        <article class="segment-card">
+          <div class="card-tag">Segmento 3</div>
+          <h3>Poca experiencia digital</h3>
+          <p>
+            Guía paso a paso con lenguaje sencillo, control total sobre tus datos personales y
+            panel claro de requisitos y pedidos.
+          </p>
+          <ul class="feature-preview">
+            <li>Un paso a la vez sin tecnicismos</li>
+            <li>Guía comercial para comprar o vender</li>
+            <li>Panel operativo de stock y pedidos</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block" onclick="selectSegment(3)">
+            Entrar a Experiencia Guiada
+          </button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTENEDOR ESTRUCTURAL COMPARTIDO PARA LOS 3 SEGMENTOS -->
+  <div id="workspaceView" class="container view-section hidden">
+    <!-- BANDA DE ASISTENCIA IA CON CONTROL DE USUARIO (30% AZUL SUAVE / BORDE AZUL) -->
+    <aside id="aiAssistantBox" class="ai-banner" aria-live="polite"></aside>
+
+    <!-- NAVEGACIÓN ENFOCADA POR SEGMENTO -->
+    <div id="segmentTabs" class="tabs-bar" role="tablist"></div>
+
+    <!-- ÁREA PRINCIPAL DINÁMICA (60% BLANCO + 10% NEGRO TIPOGRAFÍA/ACENTOS) -->
+    <main id="segmentContent" class="workspace-grid"></main>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN EXPLÍCITA / REVELACIÓN PROGRESIVA -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Confirmación</h3>
+        <button type="button" class="btn-close" onclick="closeModal()" aria-label="Cerrar">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA (10% NEGRO) -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>TechStore Adaptativa — Arquitectura de Información y Diseño Inclusivo</span>
+      <span>Paleta: 60% Blanco · 30% Azul · 10% Negro</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
